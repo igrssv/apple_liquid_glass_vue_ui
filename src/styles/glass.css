@@ -1,0 +1,38 @@
+:root{
+  --page-bg: url("https://wallpapercrafter.com/sizes/2560x1440/31629-3D-glass-4K.jpg")
+             center/cover fixed;
+  --lg-highlight: rgba(255,255,255,.75);
+  --lg-tint: rgba(255,255,255,.25);
+}
+html,body,#app{height:100%}
+body{
+  margin:0; background:var(--page-bg);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:#fff;
+}
+
+/* слои стекла */
+.glass-filter{
+  position:absolute; inset:0; z-index:0;
+  background: inherit;
+  background-attachment: fixed;
+  background-size: cover; background-position: center;
+  backdrop-filter: blur(2px);
+  filter: url(#lg-dist);
+  isolation:isolate;
+}
+.glass-overlay{
+  position:absolute; inset:0; z-index:1; background: var(--lg-tint);
+}
+.glass-specular{
+  position:absolute; inset:0; z-index:2; border-radius:inherit;
+  box-shadow: inset 1px 1px 0 var(--lg-highlight), inset 0 0 6px var(--lg-highlight);
+}
+
+/* утилиты размеров и форм */
+.size-sm{ --btn-size:56px; --btn-icon:28px; }
+.size-md{ --btn-size:72px; --btn-icon:36px; }
+.size-lg{ --btn-size:92px; --btn-icon:48px; }
+.shape-round{ border-radius:50%; }
+.shape-pill{ border-radius:9999px; }
+.shape-square{ border-radius:16px; }
